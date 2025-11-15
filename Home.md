@@ -10,6 +10,4 @@ Ce wiki regroupe l’ensemble des documents fonctionnels, techniques et méthodo
 
 Table des matières
 
-1. Présentation générale
-
-	• [Cahier des charges](https://github.com/CygiK/Aequo/wiki/Cahier-des-charges-AEQUO)
+1. [Cahier des charges](https://github.com/CygiK/Aequo/wiki/Cahier-des-charges-AEQUO)
