@@ -1,81 +1,234 @@
-# Projet Æquo — Application Décentralisée de Finance Solidaire
+Projet Æquo — MVP de Finance Solidaire Décentralisée
+1. Présentation générale
+1.1 Contexte
 
-***
+Æquo est une application décentralisée dont la finalité est d’associer finance décentralisée (DeFi) et engagement social.
+Le projet explore un modèle où un utilisateur peut déposer des actifs numériques, générer un rendement, et en redistribuer automatiquement une part à une association bénéficiaire.
 
-## 1. Objectifs du projet
+Ce cahier des charges définit le périmètre fonctionnel du MVP, conçu pour répondre strictement aux exigences de la compétence C1 de la certification RS6515.
 
-### 1.1 Objectif général
+1.2 Objectif général
 
-Le projet Æquo a pour objectif de concevoir une application décentralisée permettant à des utilisateurs de déposer des actifs numériques dans un système de liquidité, tout en redistribuant automatiquement une partie des gains générés à des associations préalablement enregistrées.
+Mettre en place une application décentralisée simple et transparente permettant :
 
-L’application doit permettre d’associer un mécanisme DeFi à un impact social tangible.
+le dépôt d’un actif numérique,
 
-### 1.2 Objectifs spécifiques
-	•	Permettre à un utilisateur de déposer un actif numérique dans un environnement transparent et traçable.
-	•	Associer chaque dépôt à une association choisie parmi une liste prédéfinie.
-	•	Automatiser la redistribution d’une part des rendements générés.
-	•	Permettre à l’utilisateur de retirer son capital librement.
-	•	Mettre à disposition une interface claire permettant de suivre l’ensemble des opérations liées au dépôt, au rendement et au retrait.
+l’affectation du dépôt à une association préenregistrée,
 
-***
+la génération d’un rendement simulé,
 
-## 2. Modalités de réalisation
+la redistribution automatique d’une part de ce rendement,
 
-### 2.1 Approche générale
+la possibilité de retrait du capital à tout moment.
 
-Le développement de l’application s’appuie sur une organisation modulaire avec une séparation claire des rôles :
-	•	Un module dédié à la gestion des associations.
-	•	Un module dédié aux dépôts, à l’allocation du rendement et aux reversements.
-	•	Un module dédié à l’interface utilisateur permettant l’interaction avec la DApp.
+1.3 Objectifs spécifiques
 
-L’ensemble sera réalisé de manière incrémentale afin de valider chaque bloc fonctionnel avant de passer au suivant.
+Proposer un parcours utilisateur clair et minimal.
 
-### 2.2 Principes directeurs
-	•	Transparence : les opérations importantes doivent être consultables.
-	•	Traçabilité : chaque dépôt, reversement et retrait doit laisser une preuve consultable.
-	•	Simplicité : le parcours utilisateur doit être fluide et compréhensible.
-	•	Cohérence : chaque étape fonctionnelle doit s’inscrire dans une logique globale claire.
+Assurer une transparence totale des opérations.
 
-### 2.3 Étapes de réalisation
-	1.	Définition du cadre fonctionnel.
-	2.	Mise en place du module de gestion des associations.
-	3.	Mise en place du module de dépôt.
-	4.	Mise en place du module de génération et de redistribution du rendement.
-	5.	Mise en place du module de retrait.
-	6.	Conception et réalisation du tableau de bord utilisateur.
-	7.	Intégration et cohérence de l’ensemble du flux.
-	8.	Préparation des supports de démonstration.
+Garantir la traçabilité des dépôts, reversements et retraits.
 
-***
+Limiter volontairement le périmètre pour respecter un délai réaliste de 30 jours.
 
-## 3. Fonctionnalités attendues
+2. Périmètre fonctionnel
+2.1 Fonctions incluses dans le MVP
 
-### 3.1 Gestion des associations
-	•	Enregistrement d’une association (via un rôle administrateur).
-	•	Consultation de la liste des associations enregistrées.
-	•	Sélection d’une association au moment du dépôt.
+Les fonctionnalités ci-dessous constituent le périmètre strict du MVP soutenable.
 
-### 3.2 Dépôt d’actifs
-	•	Dépôt d’un actif numérique par l’utilisateur.
-	•	Vérification du montant déposé.
-	•	Association du dépôt à l’association choisie.
-	•	Enregistrement du montant et du contexte du dépôt.
-	•	Notification de réussite ou d’échec du dépôt.
+A. Gestion des associations
 
-### 3.3 Rendement et redistribution
-	•	Définition d’une méthode pour déterminer la part du rendement généré.
-	•	Calcul de la portion destinée à l’association.
-	•	Reversement automatique de cette portion.
-	•	Conservation d’un historique des reversements.
+Chargement d’une liste d’associations depuis un fichier JSON.
 
-### 3.4 Retrait du capital
-	•	Affichage du solde disponible pour l’utilisateur.
-	•	Retrait total ou partiel du capital déposé.
-	•	Vérification du montant retiré.
-	•	Notification du succès ou échec du retrait.
+Consultation d’une fiche synthétique par association.
 
-### 3.5 Interface utilisateur
-	•	Connexion d’un portefeuille numérique.
-	•	Accès à des pages dédiées : accueil, dépôt, associations, retrait, tableau de bord.
-	•	Affichage des dépôts, reversements et retraits réalisés.
-	•	Indication claire des états de réussite, d’échec ou d’erreur.
+Sélection d’une association lors d’un dépôt.
+
+B. Dépôt d’actifs
+
+Dépôt d’un token ERC-20 unique (réel ou fictif sur testnet).
+
+Vérification du montant.
+
+Association du dépôt à une association choisie.
+
+Historisation via évènements on-chain.
+
+C. Rendement (simulation MVP)
+
+Contrairement au document DEFI initial, aucun rendement réel complexe n’est intégré.
+Le MVP simule :
+
+un taux fixe configuré dans config.json,
+
+une génération régulière de rendements,
+
+une redistribution automatique de la part destinée à l’association.
+
+D. Reversement automatique
+
+Calcul proportionnel simple.
+
+Reversement simulé vers l’association.
+
+Historique consultable.
+
+E. Retrait
+
+Consultation du solde utilisateur.
+
+Retrait total ou partiel.
+
+Historisation on-chain.
+
+F. Interface utilisateur
+
+Connexion via portefeuille compatible.
+
+Parcours minimal : Accueil → Dépôt → Associations → Retrait → Dashboard.
+
+Visualisation des opérations passées et de l’impact généré.
+
+2.2 Fonctions volontairement exclues
+
+Certaines fonctionnalités présentes dans le document Notes Projet DEFI sont exclues du MVP car :
+
+non nécessaires à la validation RS6515,
+
+trop complexes pour un délai de 30 jours,
+
+non compatibles avec les contraintes pédagogiques.
+
+Ces éléments ne doivent pas être développés dans le cadre du MVP :
+
+Éléments hors périmètre
+
+KYC / KYB
+
+IBAN, on-ramp, off-ramp
+
+Rendement réel (Aave, Compound, etc.)
+
+Panier multi-stratégies
+
+Gouvernance / votes
+
+Système de campagne ou liste d’attente projet
+
+NFT fiscal
+
+Audit cryptographique ou transmission de justificatifs
+
+Slippage, délai de carence, performance réelle
+
+Reporting avancé des associations
+
+Multi-chain
+
+Segmentation fiscale ou GDPR avancée
+
+3. Modalités de réalisation
+3.1 Approche méthodologique
+
+La réalisation suivra une démarche incrémentale :
+
+Conception fonctionnelle : périmètre, données, interactions.
+
+Développement du smart contract : dépôts, reversements, retraits.
+
+Développement du frontend : parcours minimal et dashboard.
+
+Intégration des fichiers de données (config.json, associations.json).
+
+Tests fonctionnels et scénarios utilisateur.
+
+Préparation de la démonstration finale.
+
+3.2 Principes directeurs
+
+Transparence : toutes les opérations doivent être consultables.
+
+Traçabilité : utilisation systématique d’événements on-chain.
+
+Simplicité : aucune fonctionnalité superflue.
+
+Cohérence : logique claire, flux stabilisés.
+
+Neutralité technique (C1) : aucune discussion sur la technologie ou l’implémentation.
+
+3.3 Données nécessaires
+
+associations.json
+
+Liste minimale d’associations disponibles.
+
+Informations descriptives.
+
+config.json
+
+Taux de rendement simulé.
+
+Fraction attribuée à l’association.
+
+Paramètres utilisés par le MVP.
+
+4. Fonctionnalités détaillées
+4.1 Gestion des associations
+
+Liste statique, maintenue dans un fichier JSON.
+
+Sélection obligatoire au dépôt.
+
+Affichage dans le dashboard de l’utilisateur.
+
+4.2 Dépôt
+
+Saisie du montant.
+
+Validation métier.
+
+Appel au smart contract.
+
+Traçabilité via un événement Deposit.
+
+4.3 Rendement simplifié
+
+Simulation d’un rendement fixe.
+
+Attribution d’une fraction à l’association.
+
+Historique lisible (ex. liste d’événements RewardDistributed).
+
+4.4 Reversement automatique
+
+Calcul simple, automatique.
+
+Enregistrement d’un reversement.
+
+Historique consultable dans l’interface.
+
+4.5 Retrait
+
+Consultation du solde disponible.
+
+Retrait partiel ou total.
+
+Trace via événement Withdraw.
+
+4.6 Interface utilisateur
+
+Connexion wallet → État du compte.
+
+Page Dépôt (montant + association).
+
+Page Associations.
+
+Page Retrait.
+
+Dashboard regroupant :
+
+dépôt total,
+
+reversements cumulés,
+
+historique horodaté.
